@@ -22,7 +22,9 @@ import {
 const PROMPT_FILE = "extract-system.md";
 
 function cacheDir() {
-  return process.env.CACHE_DIR || (process.env.VERCEL ? "/tmp/bill-cache" : path.join(process.cwd(), ".cache"));
+  // Serverless hosts (Vercel, Netlify / AWS Lambda) only allow writes under /tmp.
+  const serverless = process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME;
+  return process.env.CACHE_DIR || (serverless ? "/tmp/bill-cache" : path.join(process.cwd(), ".cache"));
 }
 
 function cacheKey(image: Buffer, system: string, model: string) {

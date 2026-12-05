@@ -1,0 +1,239 @@
+{
+  "bill_id": "KESC_0005",
+  "extraction": {
+    "readable": true,
+    "unreadable_reason": null,
+    "level1": {
+      "provider": "KE",
+      "tariff": "A1-R",
+      "sanctioned_load_kw": 8,
+      "bill_month": "2026-04",
+      "reading_date": "2026-04-01",
+      "issue_date": "2026-04-06",
+      "due_date": "2026-04-20",
+      "previous_reading": 36,
+      "current_reading": 274,
+      "units_consumed": 286,
+      "charges": [
+        {
+          "label": "Fixed Charges",
+          "type": "fixed",
+          "amount": 2700
+        },
+        {
+          "label": "Variable Off Peak",
+          "type": "energy",
+          "amount": 8218.14
+        },
+        {
+          "label": "Variable Peak",
+          "type": "energy",
+          "amount": 2248.8
+        },
+        {
+          "label": "Uniform Quarterly Adjustment",
+          "type": "quarterly_adjustment",
+          "amount": 100.22
+        },
+        {
+          "label": "FCA :Feb-26",
+          "type": "fpa",
+          "amount": 290.39
+        },
+        {
+          "label": "Additional Surcharge (PHL)",
+          "type": "surcharge",
+          "amount": 923.78
+        }
+      ],
+      "total_charges": 14481.33,
+      "taxes": [
+        {
+          "label": "Electricity Duty",
+          "type": "electricity_duty",
+          "amount": 176.72
+        },
+        {
+          "label": "Sales Tax u/s 3(1)*",
+          "type": "gst",
+          "amount": 2638.45
+        }
+      ],
+      "total_taxes": 2815.17,
+      "current_bill": 17296.5,
+      "arrears": -0.47,
+      "payable_within_due_date": 17297,
+      "payable_after_due_date": 18745
+    },
+    "extras": {
+      "history": [
+        {
+          "month": "2025-04",
+          "units": 214,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-05",
+          "units": 255,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-06",
+          "units": 438,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-07",
+          "units": 306,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-08",
+          "units": 249,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-09",
+          "units": 274,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-10",
+          "units": 277,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-11",
+          "units": 264,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-12",
+          "units": 227,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-01",
+          "units": 169,
+          "bill_amount": 10059.17,
+          "payment": 10059,
+          "payment_date": "2026-01-19",
+          "status": null
+        },
+        {
+          "month": "2026-02",
+          "units": 204,
+          "bill_amount": 12294.67,
+          "payment": 12295,
+          "payment_date": "2026-02-16",
+          "status": null
+        },
+        {
+          "month": "2026-03",
+          "units": 185,
+          "bill_amount": 12136.42,
+          "payment": 12136,
+          "payment_date": "2026-03-23",
+          "status": null
+        },
+        {
+          "month": "2026-04",
+          "units": 286,
+          "bill_amount": null,
+          "payment": null,
+          "payment_date": null,
+          "status": null
+        }
+      ],
+      "meters": [
+        {
+          "label": "Energy - Off Peak",
+          "multiplier": null,
+          "previous_reading": 36,
+          "current_reading": 274,
+          "units": 238
+        },
+        {
+          "label": "Energy - Peak",
+          "multiplier": null,
+          "previous_reading": 8,
+          "current_reading": 56,
+          "units": 48
+        }
+      ],
+      "net_metering": {
+        "is_net_metered": false,
+        "evidence": "Standard connection with off-peak and peak energy meter rows only; no export reading or credit units."
+      },
+      "fpa_lines": [
+        {
+          "label": "FCA :Feb-26",
+          "amount": 290.39,
+          "reference_month": "2026-02"
+        }
+      ],
+      "late_payment": [
+        {
+          "label": "Late Payment Surcharge (5%)",
+          "window": "21-Apr - 23-Apr",
+          "surcharge_amount": 724.07,
+          "payable_amount": 18022
+        },
+        {
+          "label": "Late Payment Surcharge (10%)",
+          "window": "After 23-Apr-26",
+          "surcharge_amount": 1448.13,
+          "payable_amount": 18745
+        }
+      ],
+      "printed_percentages": [
+        {
+          "label": "Energy charges",
+          "percent": 83.72
+        },
+        {
+          "label": "Taxes and duties",
+          "percent": 16.28
+        }
+      ],
+      "bill_notes": [
+        "FCA of XWDISCOs is also being charged to KE consumers as part of Uniform FCA starting from the month of Jun 25.",
+        "Bill stamped PAID on 19-Apr-2026.",
+        "Bill is issued solely for recovering charges for electricity consumption and applicable taxes; inclusion of consumer name and address does not imply proof of ownership."
+      ]
+    },
+    "uncertain_fields": []
+  },
+  "validation": {
+    "issues": [],
+    "attempts": 1
+  },
+  "model": "anthropic/claude-sonnet-5.5"
+}

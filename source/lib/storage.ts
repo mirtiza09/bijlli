@@ -54,8 +54,21 @@ export async function getStore(): Promise<KeyValueStore | null> {
 
 async function netlifyStore(): Promise<KeyValueStore> {
   const { getStore } = await import("@netlify/blobs");
+  // Each Blobs request gets its own timeout. Without a signal, requests made from the
+  // route handlers on Netlify never returned (the function hit its time limit instead);
+  // failures are logged with the path only, never headers or tokens.
+  const timedFetch: typeof fetch = async (input, init) => {
+    try {
+      const res = await fetch(input, { ...init, signal: init?.signal ?? AbortSignal.timeout(10_000) });
+      if (!res.ok && res.status !== 404) console.error(`[blobs] ${init?.method ?? "GET"} -> ${res.status}`);
+      return res;
+    } catch (e) {
+      console.error(`[blobs] ${init?.method ?? "GET"} failed: ${(e as Error).message}`);
+      throw e;
+    }
+  };
   // Strong consistency: a bill saved or removed is visible on the very next load.
-  const open = () => getStore({ name: "bijlli", consistency: "strong" });
+  const open = () => getStore({ name: "bijlli", consistency: "strong", fetch: timedFetch });
   return {
     kind: "netlify",
     async getJSON<T>(key: string) {

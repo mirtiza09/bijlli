@@ -1,0 +1,190 @@
+{
+  "bill_id": "IESCO_0002",
+  "extraction": {
+    "readable": true,
+    "unreadable_reason": null,
+    "level1": {
+      "provider": "IESCO",
+      "tariff": "A-1a(01)",
+      "sanctioned_load_kw": 1,
+      "bill_month": "2026-08",
+      "reading_date": "2026-08-08",
+      "issue_date": "2026-08-09",
+      "due_date": "2026-08-24",
+      "previous_reading": 5949.08,
+      "current_reading": 6625.57,
+      "units_consumed": 676,
+      "charges": [
+        {
+          "label": "Total Electricity Charges",
+          "type": "energy",
+          "amount": 29807
+        }
+      ],
+      "total_charges": 29807,
+      "taxes": [],
+      "total_taxes": 8516,
+      "current_bill": 38323,
+      "arrears": 31203,
+      "payable_within_due_date": 69897,
+      "payable_after_due_date": 72878
+    },
+    "extras": {
+      "history": [
+        {
+          "month": "2025-08",
+          "units": 721,
+          "bill_amount": 80594,
+          "payment": 80594,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-09",
+          "units": 597,
+          "bill_amount": 32414,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-10",
+          "units": 656,
+          "bill_amount": 73264,
+          "payment": 73264,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-11",
+          "units": 182,
+          "bill_amount": 6395,
+          "payment": 6395,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-12",
+          "units": 143,
+          "bill_amount": 4767,
+          "payment": 4767,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-01",
+          "units": 155,
+          "bill_amount": 5816,
+          "payment": 5816,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-02",
+          "units": 175,
+          "bill_amount": 6844,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-03",
+          "units": 142,
+          "bill_amount": 13546,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-04",
+          "units": 154,
+          "bill_amount": 20670,
+          "payment": 20670,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-05",
+          "units": 267,
+          "bill_amount": 12125,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-06",
+          "units": 412,
+          "bill_amount": 34613,
+          "payment": 34613,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-07",
+          "units": 525,
+          "bill_amount": 28959,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        }
+      ],
+      "meters": [
+        {
+          "label": null,
+          "multiplier": 1,
+          "previous_reading": 5949.08,
+          "current_reading": 6625.57,
+          "units": 676
+        }
+      ],
+      "net_metering": {
+        "is_net_metered": false,
+        "evidence": "Single energy meter row with no export reading or negative units."
+      },
+      "fpa_lines": [
+        {
+          "label": "Total FPA",
+          "amount": 370.76,
+          "reference_month": "2026-06"
+        }
+      ],
+      "late_payment": [
+        {
+          "label": "L.P Surcharge",
+          "window": "Till 27-AUG-26",
+          "surcharge_amount": 1491,
+          "payable_amount": 71388
+        },
+        {
+          "label": "L.P Surcharge",
+          "window": "After 27-AUG-26",
+          "surcharge_amount": 2981,
+          "payable_amount": 72878
+        }
+      ],
+      "printed_percentages": [
+        {
+          "label": "Net Electricity Charges",
+          "percent": 77.78
+        },
+        {
+          "label": "Taxes",
+          "percent": 22.22
+        }
+      ],
+      "bill_notes": [
+        "FPA for June 2026 on 412 units consumed at Rs 0.7503 per unit, Rs 371, is included in this bill.",
+        "This is an automatic system generated bill of your AMI meter.",
+        "Category printed as Unprotected."
+      ]
+    },
+    "uncertain_fields": []
+  },
+  "validation": {
+    "issues": [
+      "current_bill (38323) + arrears (31203) = 69526 but payable_within_due_date is 69897. Re-check current bill, arrears and payable amount (and their signs)."
+    ],
+    "attempts": 2
+  },
+  "model": "anthropic/claude-sonnet-5.5"
+}

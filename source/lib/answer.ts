@@ -128,6 +128,17 @@ async function runWithCalculator(
   throw new AppError("MODEL_ERROR", "The model used too many calculation steps without answering.", 502);
 }
 
+/**
+ * A usable answer: not empty and not a stub. In batch mode the model has once
+ * returned the literal text "placeholder" for one question; such answers are
+ * treated as missing, so that question is asked again.
+ */
+export function isRealAnswer(answer: string): boolean {
+  const t = answer.trim();
+  if (t.length < 12) return false;
+  return !/^(placeholder|todo|tbd|n\/a|answer( here)?|\.{3}|…|lorem ipsum.*)\.?$/i.test(t);
+}
+
 /** Answers a fixed list of questions for one bill (used for level2.csv and the app's batch mode). */
 export async function answerQuestions(rec: BillRecord, questions: Question[], model = MODEL): Promise<Map<string, string>> {
   try {
@@ -156,7 +167,7 @@ export async function answerQuestions(rec: BillRecord, questions: Question[], mo
       const parsed = AnswerSet.safeParse(json);
       if (!parsed.success) continue;
       for (const a of parsed.data.answers) {
-        if (a.answer.trim() && pending.some((q) => q.question_id === a.question_id)) out.set(a.question_id, a.answer.trim());
+        if (isRealAnswer(a.answer) && pending.some((q) => q.question_id === a.question_id)) out.set(a.question_id, a.answer.trim());
       }
       pending = pending.filter((q) => !out.has(q.question_id));
     }

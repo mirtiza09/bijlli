@@ -1,0 +1,197 @@
+{
+  "bill_id": "IESCO_0005",
+  "extraction": {
+    "readable": true,
+    "unreadable_reason": null,
+    "level1": {
+      "provider": "IESCO",
+      "tariff": "A-1A(01)",
+      "sanctioned_load_kw": 4,
+      "bill_month": "2026-09",
+      "reading_date": "2026-09-13",
+      "issue_date": "2026-09-14",
+      "due_date": "2026-09-24",
+      "previous_reading": 3624.46,
+      "current_reading": 3801.12,
+      "units_consumed": 177,
+      "charges": [
+        {
+          "label": "Total Electricity Charges",
+          "type": "energy",
+          "amount": 7711
+        },
+        {
+          "label": "Subsidies",
+          "type": "subsidy",
+          "amount": -1002
+        }
+      ],
+      "total_charges": 6709,
+      "taxes": [],
+      "total_taxes": 1295,
+      "current_bill": 8004,
+      "arrears": 0,
+      "payable_within_due_date": 8603,
+      "payable_after_due_date": 9274
+    },
+    "extras": {
+      "history": [
+        {
+          "month": "2025-09",
+          "units": 172,
+          "bill_amount": 2083,
+          "payment": 2083,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2025-10",
+          "units": 152,
+          "bill_amount": 1822,
+          "payment": 1822,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-11",
+          "units": 113,
+          "bill_amount": 1374,
+          "payment": 1374,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-12",
+          "units": 139,
+          "bill_amount": 1965,
+          "payment": 1965,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-01",
+          "units": 95,
+          "bill_amount": 1285,
+          "payment": 1285,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-02",
+          "units": 166,
+          "bill_amount": 2572,
+          "payment": 2572,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-03",
+          "units": 119,
+          "bill_amount": 3268,
+          "payment": 3268,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-04",
+          "units": 128,
+          "bill_amount": 3516,
+          "payment": 3516,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-05",
+          "units": 122,
+          "bill_amount": 3134,
+          "payment": 0,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-06",
+          "units": 188,
+          "bill_amount": 7601,
+          "payment": 7601,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-07",
+          "units": 243,
+          "bill_amount": 11684,
+          "payment": 11684,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-08",
+          "units": 246,
+          "bill_amount": 11926,
+          "payment": 11926,
+          "payment_date": null,
+          "status": null
+        }
+      ],
+      "meters": [
+        {
+          "label": null,
+          "multiplier": 1,
+          "previous_reading": 3624.46,
+          "current_reading": 3801.12,
+          "units": 177
+        }
+      ],
+      "net_metering": {
+        "is_net_metered": false,
+        "evidence": "Single meter row with import units only; no export reading or credit units."
+      },
+      "fpa_lines": [
+        {
+          "label": "Total FPA",
+          "amount": 599,
+          "reference_month": "2026-07"
+        }
+      ],
+      "late_payment": [
+        {
+          "label": "L.P Surcharge",
+          "window": "Till 28-SEP-26",
+          "surcharge_amount": 336,
+          "payable_amount": 8939
+        },
+        {
+          "label": "L.P Surcharge",
+          "window": "After 28-SEP-26",
+          "surcharge_amount": 671,
+          "payable_amount": 9274
+        }
+      ],
+      "printed_percentages": [
+        {
+          "label": "Net Electricity Charges",
+          "percent": 83.82
+        },
+        {
+          "label": "Taxes",
+          "percent": 16.18
+        }
+      ],
+      "bill_notes": [
+        "This bill also includes Rs. 599 for the fuel price adjustment (FPA) of 243 units consumed only in July 2026.",
+        "Of your current electricity bill of Rs. 9,006, a subsidy of Rs. 1,002 from the Government of Pakistan is included.",
+        "Text your reference number to 8118 or call 118 for complaints about electricity, load shedding details.",
+        "Billing through Advance Metering Infrastructure (AMI)",
+        "Prime Minister's Efficient Energy Replacement Program launch: efan.gov.pk"
+      ]
+    },
+    "uncertain_fields": []
+  },
+  "validation": {
+    "issues": [
+      "current_bill (8004) + arrears (0) = 8004 but payable_within_due_date is 8603. Re-check current bill, arrears and payable amount (and their signs)."
+    ],
+    "attempts": 2
+  },
+  "model": "anthropic/claude-sonnet-5.5"
+}

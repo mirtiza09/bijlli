@@ -25,7 +25,7 @@
 8. [Key design decisions](#key-design-decisions)
 9. [Known limitations](#known-limitations)
 10. [Tests and checks](#tests-and-checks)
-11. [Deploy to Vercel](#deploy-to-vercel)
+11. [Deploy](#deploy)
 12. [Project structure](#project-structure)
 13. [Troubleshooting](#troubleshooting)
 14. [AI usage](#ai-usage)
@@ -90,6 +90,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Then o
 | `CACHE_DIR` | `source/.cache` (`/tmp/bill-cache` on Vercel) | Where extraction results are cached |
 | `LOG_LLM_CALLS` | off in the app, on in `generate` | Log every model call to the trajectory file |
 | `TRAJECTORY_DIR` | `../trajectory` | Where `api-calls.jsonl` is written |
+| `BILL_STORAGE` | detected | Where saved bills live: `netlify` (Netlify Blobs), `vercel` (Vercel Blob), `file` (`source/.data/`, the default on your own machine) or `none` (browser only). Detected from the host when unset. |
 
 To check the setup, start the app and open `http://localhost:3000/api/health`. It reports the provider, the model and whether a key is set. It never shows the key itself.
 
@@ -137,7 +138,12 @@ npm start                    # http://localhost:3000
 - **PDFs** are drawn into an image in the browser with pdf.js (the first two pages, stacked), so the model sees the same kind of input as for a photo.
 - **Light and dark themes.**
 
-Bills are saved only in your browser: records in `localStorage`, images in IndexedDB. The server is stateless and keeps nothing. Removing a bill or connection, or clearing site data, deletes it.
+**Saved bills persist on the server**, so the dashboard shows the same connections on every load and every device ([`lib/storage.ts`](lib/storage.ts), [`lib/saved-bills.ts`](lib/saved-bills.ts)):
+
+- On Netlify they go to **Netlify Blobs**, on Vercel to a private **Vercel Blob** store, and on your own machine to `source/.data/`. Each host supplies its own credentials, so no storage key is needed.
+- Each bill is saved as its record (no names, addresses or account numbers; only the connection fingerprint) plus its image with the black bars already painted on. File names that could carry a name are replaced with "provider + month". Connection names are saved too.
+- The browser keeps a copy (records in `localStorage`, images in IndexedDB) so the page renders at once, and queues uploads and removals, so a failed request is retried on the next visit.
+- Removing a bill or connection deletes it from the server. With `BILL_STORAGE=none`, bills stay in the browser only.
 
 ## Generate level1.csv and level2.csv
 
@@ -200,8 +206,9 @@ The CSV generator, the Generate CSVs page and the app's chat all call the same l
 | [`lib/identity.ts`](lib/identity.ts), [`prompts/identity-system.md`](prompts/identity-system.md) | Privacy step: account-number fingerprint and redaction boxes |
 | [`lib/ocr.ts`](lib/ocr.ts), [`lib/pii.ts`](lib/pii.ts), [`lib/barcodes.ts`](lib/barcodes.ts), [`lib/redact.ts`](lib/redact.ts) | Local OCR, personal-detail rules, the barcode finder, and the black bars painted in the browser |
 | [`lib/dashboard.ts`](lib/dashboard.ts), [`lib/peers.ts`](lib/peers.ts) | Dashboard figures per connection, and peer medians |
+| [`lib/storage.ts`](lib/storage.ts), [`lib/saved-bills.ts`](lib/saved-bills.ts), [`lib/bill-store.ts`](lib/bill-store.ts) | Server storage (Netlify Blobs, Vercel Blob or local files), saved-bill validation, and the browser's synced copy |
 | [`lib/openui/`](lib/openui/), [`prompts/chat-format.md`](prompts/chat-format.md) | Charts, stat rows and tables the assistant can draw in chat |
-| [`app/api/`](app/api/) | API routes: `extract`, `ask`, `answers` and `health` |
+| [`app/api/`](app/api/) | API routes: `extract`, `ask`, `answers`, `health`, `bills` (list, save, remove, image) and `connection-names` |
 | [`app/`](app/), [`components/`](components/) | The UI, built from BoardUI free components on react-aria |
 
 ## Privacy
@@ -245,9 +252,10 @@ The CSV generator, the Generate CSVs page and the app's chat all call the same l
 - **Some bills print totals that don't add up**, because of installments, deferred amounts or net-metering credits. These values are reported as printed and flagged in the app.
 - **KE bills print payments for only the last 3 months**, so payment questions can't cover 12 months for KE. The answers say so.
 - **Level 2 answers depend on reading the history table correctly.** The rotated bar-chart labels are the hardest part.
-- **Bills stay in the browser that added them**, with no sync across devices. The browser sends the extracted data back with each question. Reading one bill takes roughly 20–60 seconds.
+- **The saved dashboard is shared.** There are no user accounts: everyone who opens a deployment sees, and can remove, the bills saved there. That suits a demo; a real product would add sign-in and per-user storage.
+- **Reading one bill takes roughly 20–60 seconds.** Netlify caps a request at 60 seconds, so an unusually slow read there can time out; Vercel allows up to 300 seconds. Retry, or pick Haiku for faster reads.
 - **Redaction errs towards covering too much**, such as some dates and the provider's tax numbers. It was checked on KE, LESCO and IESCO bills, but text printed inside photos isn't covered (for example a location caption stamped on a meter photo), and an unusual layout could still leave something showing. The privacy step adds roughly 10–20 seconds per bill and runs in parallel with extraction.
-- **Peer comparison only covers bills in the same browser.**
+- **Peer comparison only covers bills saved on the same deployment.**
 - **The eval script has ground truth for one bill only**: training bill KESC_0008, the guide's worked example.
 - **The command line reads images only.** PDFs work in the app, which converts them in the browser.
 
@@ -260,11 +268,24 @@ npm run lint         # eslint
 npm run eval -- --bills ../train/bills   # scores extraction on training bills against eval/ground-truth/ (makes model calls)
 ```
 
-## Deploy to Vercel
+## Deploy
+
+Both hosts build from `source/` and need `OPENROUTER_API_KEY` set in their dashboard. Saved bills use the host's own storage, so nothing else is required.
+
+**Netlify** (`netlify.toml` at the repository root sets the base directory, build command, Node.js 24 and the Next.js runtime):
+
+1. Create a project from the repository; the settings are read from `netlify.toml`.
+2. Under **Project configuration → Environment variables**, add `OPENROUTER_API_KEY` (scope: Functions and Builds) and `CONNECTION_ID_SECRET`. Set `BILL_STORAGE=netlify`, plus `MODEL_PROVIDER` / `MODEL_NAME` if you change them.
+3. Deploy. Saved bills go to the project's Netlify Blobs store `bijlli`. Requests are limited to 60 seconds.
+
+**Vercel:**
 
 1. Import the repository and set the project's **Root Directory** to `source`.
-2. Under **Settings → Environment Variables**, add `OPENROUTER_API_KEY` for Production. Also add `CONNECTION_ID_SECRET`, plus `MODEL_PROVIDER` and `MODEL_NAME` if you change them.
-3. Deploy. The cache lives in `/tmp` there. The server accepts images up to 4 MB, below Vercel's 4.5 MB request limit. The browser shrinks larger images and PDFs to JPEG before uploading.
+2. Under **Storage**, create a **Blob** store with **Private** access and connect it to the project. Vercel then adds `BLOB_STORE_ID` and signs requests itself.
+3. Under **Settings → Environment Variables**, add `OPENROUTER_API_KEY` and `CONNECTION_ID_SECRET` for Production, plus `MODEL_PROVIDER` / `MODEL_NAME` if you change them.
+4. Deploy. The extraction cache lives in `/tmp`. API routes may run up to 300 seconds.
+
+On both, the server accepts images up to 4 MB (under the 4.5 MB request limit). The browser shrinks larger images and PDFs to JPEG before uploading.
 
 ## Project structure
 
@@ -278,11 +299,16 @@ npm run eval -- --bills ../train/bills   # scores extraction on training bills a
 │   ├── components/         UI (app/ = Bijlli screens, base/ + foundations/ = BoardUI)
 │   ├── lib/                extraction, validation, facts, answers, CSV, privacy, dashboard
 │   ├── prompts/            system prompts for every model call
-│   ├── scripts/            generate, eval, selftest
+│   ├── scripts/            generate, eval, selftest, export-trajectory
 │   └── eval/ground-truth/  hand-checked JSON for the training bill KESC_0008
-├── trajectory/             api-calls.jsonl and Claude Code session transcripts
+├── trajectory/
+│   ├── README.md           what each trajectory file holds
+│   ├── api-calls.jsonl     every model call made while generating the outputs
+│   ├── coding-agent-prompts.md   every prompt typed to Claude Code
+│   └── claude-code/        each Claude Code session (prompts, replies, tool calls)
 ├── demo/                   demo video
-├── train/, test/           challenge data (not in the repo; place it here)
+├── SUBMISSION.md           the guide's final checklist, item by item
+└── train/, test/           challenge data (not in the repo; place it here)
 ```
 
 ## Troubleshooting
@@ -305,7 +331,7 @@ npm run eval -- --bills ../train/bills   # scores extraction on training bills a
 | **APIs and services** | **OpenRouter**'s Anthropic-compatible API (default), called with the official Anthropic SDK (`@anthropic-ai/sdk` 1.17.0). Optionally the **Anthropic API** directly (`MODEL_PROVIDER=anthropic`). In that mode, for Opus only, Anthropic's server-side refusal fallback (`fallbacks: "default"`) may route a refused request to another Claude model. |
 | **OCR libraries** | **tesseract.js** 7.0.0 with `@tesseract.js-data/eng` 1.0.0, run locally on the server. It is used only to place the privacy black bars on stored images; bill data is read by Claude vision. |
 | **Other AI or ML services** | none. No invoice or receipt extraction services are used. |
-| **Hosting** | Vercel (no AI services) |
+| **Hosting and storage** | Netlify (Netlify Blobs) and Vercel (Vercel Blob). No AI services. |
 | **AI coding assistants** | **Claude Code** in the Claude desktop app (model Claude Opus 5.5), for planning, code, prompts, tests and this README. The **BoardUI MCP server** was used to install BoardUI free UI components. |
 
 ### Prompts and trajectory
@@ -314,5 +340,6 @@ npm run eval -- --bills ../train/bills   # scores extraction on training bills a
 |---|---|
 | System prompts for model calls | [`prompts/extract-system.md`](prompts/extract-system.md) (extraction), [`prompts/answer-system.md`](prompts/answer-system.md) (answers), [`prompts/identity-system.md`](prompts/identity-system.md) (privacy step), [`prompts/chat-format.md`](prompts/chat-format.md) (charts and tables in chat) |
 | Per-call user prompts | Built in [`lib/extract.ts`](lib/extract.ts), [`lib/answer.ts`](lib/answer.ts) and [`lib/identity.ts`](lib/identity.ts) |
-| LLM interaction history | [`../trajectory/api-calls.jsonl`](../trajectory/api-calls.jsonl): every model call made while generating the outputs, with image data left out |
-| Coding-agent prompts | Exported Claude Code session transcripts in [`../trajectory/`](../trajectory/) |
+| LLM interaction history | [`../trajectory/api-calls.jsonl`](../trajectory/api-calls.jsonl): every model call made while generating the outputs (prompt, output, model, tokens, duration), with image data replaced by its size |
+| Coding-agent prompts | [`../trajectory/coding-agent-prompts.md`](../trajectory/coding-agent-prompts.md): every prompt typed to Claude Code, in time order |
+| Coding-agent sessions | [`../trajectory/claude-code/`](../trajectory/claude-code/): each Claude Code session as Markdown, exported with [`scripts/export-trajectory.mjs`](scripts/export-trajectory.mjs). Tool output, images and emails are left out because the development bills include the author's own. See [`../trajectory/README.md`](../trajectory/README.md). |

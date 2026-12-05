@@ -1,6 +1,7 @@
 // Offline checks for the pure logic (no API calls): calculator, facts, CSV, preprocessing.
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import { isRealAnswer } from "../lib/answer";
 import { calculate } from "../lib/calculator";
 import { computeFacts } from "../lib/facts";
 import { parseCsv, toCsv } from "../lib/csv";
@@ -116,4 +117,7 @@ const gaps = labelGapBoxes([missed, line(10, "Units 428 Amount 33,567.44")]);
 assert.equal(gaps.length, 1);
 assert.ok(gaps[0].x > 0.2 && gaps[0].x + gaps[0].w < 0.71 && gaps[0].w > 0.35, "gap after the label covered, the date left alone");
 assert.deepEqual([...ruleWords(missed)], [], "a far-off word is not taken as the label's value");
+// Stub answers from a batch call count as missing, so the question is asked again
+for (const t of ["placeholder", "", "  ", "TBD", "N/A", "...", "Answer here"]) assert.ok(!isRealAnswer(t), t);
+assert.ok(isRealAnswer("Yes. April 2026 was 286 units against 214 units in April 2025."));
 console.log("selftest OK");

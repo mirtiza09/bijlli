@@ -1,0 +1,238 @@
+{
+  "bill_id": "LESCO_0008",
+  "extraction": {
+    "readable": true,
+    "unreadable_reason": null,
+    "level1": {
+      "provider": "LESCO",
+      "tariff": "A-1a(01)",
+      "sanctioned_load_kw": 2,
+      "bill_month": "2026-04",
+      "reading_date": "2026-04-15",
+      "issue_date": "2026-04-20",
+      "due_date": "2026-04-29",
+      "previous_reading": 6529,
+      "current_reading": 6618,
+      "units_consumed": 89,
+      "charges": [
+        {
+          "label": "Cost of Electricity",
+          "type": "energy",
+          "amount": 938.5
+        },
+        {
+          "label": "Fuel Price Adjustment",
+          "type": "fpa",
+          "amount": 193.6
+        },
+        {
+          "label": "F.C Surcharge",
+          "type": "surcharge",
+          "amount": 38.27
+        },
+        {
+          "label": "Quarterly Tariff Adjustment",
+          "type": "quarterly_adjustment",
+          "amount": 31.19
+        },
+        {
+          "label": "Fixed Charges",
+          "type": "fixed",
+          "amount": 400
+        }
+      ],
+      "total_charges": 1601.56,
+      "taxes": [
+        {
+          "label": "Electricity Duty",
+          "type": "electricity_duty",
+          "amount": 14.54
+        },
+        {
+          "label": "GST",
+          "type": "gst",
+          "amount": 256
+        },
+        {
+          "label": "GST on FPA",
+          "type": "gst",
+          "amount": 35
+        },
+        {
+          "label": "ED on FPA",
+          "type": "electricity_duty",
+          "amount": 2.9
+        }
+      ],
+      "total_taxes": 308.44,
+      "current_bill": 1678.5,
+      "arrears": null,
+      "payable_within_due_date": 1910,
+      "payable_after_due_date": 2051
+    },
+    "extras": {
+      "history": [
+        {
+          "month": "2025-04",
+          "units": 103,
+          "bill_amount": 1198,
+          "payment": 1198,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-05",
+          "units": 174,
+          "bill_amount": 1797,
+          "payment": 1797,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2025-06",
+          "units": 194,
+          "bill_amount": 2008,
+          "payment": 2008,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2025-07",
+          "units": 181,
+          "bill_amount": 2066,
+          "payment": 2066,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-08",
+          "units": 177,
+          "bill_amount": 2182,
+          "payment": 2182,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2025-09",
+          "units": 153,
+          "bill_amount": 1820,
+          "payment": 1820,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2025-10",
+          "units": 135,
+          "bill_amount": 1589,
+          "payment": 1589,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-11",
+          "units": 59,
+          "bill_amount": 717,
+          "payment": 717,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2025-12",
+          "units": 123,
+          "bill_amount": 1711,
+          "payment": 1711,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2026-01",
+          "units": 168,
+          "bill_amount": 2473,
+          "payment": 2473,
+          "payment_date": null,
+          "status": "EX"
+        },
+        {
+          "month": "2026-02",
+          "units": 136,
+          "bill_amount": 2106,
+          "payment": 2106,
+          "payment_date": null,
+          "status": null
+        },
+        {
+          "month": "2026-03",
+          "units": 139,
+          "bill_amount": 3033,
+          "payment": 3033,
+          "payment_date": null,
+          "status": "EX"
+        }
+      ],
+      "meters": [
+        {
+          "label": "Energy",
+          "multiplier": 1,
+          "previous_reading": 6529,
+          "current_reading": 6618,
+          "units": 89
+        }
+      ],
+      "net_metering": {
+        "is_net_metered": false,
+        "evidence": "Single energy meter row, no export reading or negative units; meter photo shows a single phase two wire energy meter."
+      },
+      "fpa_lines": [
+        {
+          "label": "Fuel Price Adjustment (FPA FEB-26 @ 1.4235)",
+          "amount": 193.6,
+          "reference_month": "2026-02"
+        },
+        {
+          "label": "Total FPA",
+          "amount": 231.5,
+          "reference_month": "2026-02"
+        }
+      ],
+      "late_payment": [
+        {
+          "label": "L.P Surcharge",
+          "window": "Upto 04/05/26",
+          "surcharge_amount": 71,
+          "payable_amount": 1981
+        },
+        {
+          "label": "L.P Surcharge",
+          "window": "After 04/05/26",
+          "surcharge_amount": 141,
+          "payable_amount": 2051
+        }
+      ],
+      "printed_percentages": [
+        {
+          "label": "ED rate",
+          "percent": 1.5
+        }
+      ],
+      "bill_notes": [
+        "Status: Protected consumer",
+        "Use the LESCO Smart Mobile App; call 118 or SMS 8118 to report billing errors or power faults",
+        "Pay the bill by the due date to avoid the LP Surcharge",
+        "Report corruption/theft via 042-99204798; false complaints attract legal action",
+        "NEPRA Asaan Approach: use the mobile app for complaints",
+        "Warning: keep children away from electrical hazards; report hazards to toll-free 1099",
+        "Prime Minister's easy installment solar/energy-saving scheme: visit https://efan.gov.pk",
+        "FPA FEB-26 @ 1.4235"
+      ]
+    },
+    "uncertain_fields": []
+  },
+  "validation": {
+    "issues": [
+      "total_charges (1601.56) + total_taxes (308.44) = 1910 but current_bill is 1678.5. Re-check these three values.",
+      "current_bill (1678.5) + arrears (null) = 1678.5 but payable_within_due_date is 1910. Re-check current bill, arrears and payable amount (and their signs)."
+    ],
+    "attempts": 2
+  },
+  "model": "anthropic/claude-sonnet-5.5"
+}

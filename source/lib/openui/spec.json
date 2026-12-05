@@ -1,0 +1,386 @@
+{
+  "root": "Card",
+  "components": {
+    "Card": {
+      "signature": "Card(children: (StatRow | BarChart | LineChart | Breakdown | Table)[])",
+      "description": "The container for one visual answer: one to three blocks stacked."
+    },
+    "StatRow": {
+      "signature": "StatRow(stats: Stat[])",
+      "description": "Two to four headline figures as the dashboard's stat cards, two per row."
+    },
+    "Stat": {
+      "signature": "Stat(label: string, value: string, caption?: string, change?: string)",
+      "description": "A headline figure for StatRow."
+    },
+    "BarChart": {
+      "signature": "BarChart(title: string, labels: string[], series: Series[], unit?: \"PKR\" | \"units\" | \"kWh\" | \"%\" | \"none\", summary?: \"total\" | \"latest\")",
+      "description": "The dashboard's bar chart card: lime bars per label, beside grey bars for a comparison series. Best for monthly units or amounts."
+    },
+    "LineChart": {
+      "signature": "LineChart(title: string, labels: string[], series: Series[], unit?: \"PKR\" | \"units\" | \"kWh\" | \"%\" | \"none\", summary?: \"total\" | \"latest\")",
+      "description": "The dashboard's area chart card: a lime area over time, with an optional dashed grey comparison line. Best for trends."
+    },
+    "Series": {
+      "signature": "Series(name: string, values: number[])",
+      "description": "One named series for BarChart or LineChart, one value per label. The first series is the highlighted lime one (e.g. \"This year\"); a second is the grey comparison (e.g. \"Last year\")."
+    },
+    "Breakdown": {
+      "signature": "Breakdown(title: string, items: Segment[], unit?: \"PKR\" | \"units\" | \"kWh\" | \"%\" | \"none\")",
+      "description": "How a total splits into parts (charges, taxes): the dashboard's segmented bar with a legend. Positive values only, largest first."
+    },
+    "Segment": {
+      "signature": "Segment(label: string, value: number)",
+      "description": "One part of a Breakdown."
+    },
+    "Table": {
+      "signature": "Table(columns: string[], rows: (string | number)[][])",
+      "description": "The BoardUI table, for exact figures across a few rows (for example month, units, amount)."
+    }
+  },
+  "componentGroups": [
+    {
+      "name": "Container",
+      "components": [
+        "Card"
+      ]
+    },
+    {
+      "name": "Figures",
+      "components": [
+        "StatRow",
+        "Stat"
+      ]
+    },
+    {
+      "name": "Charts",
+      "components": [
+        "BarChart",
+        "LineChart",
+        "Series"
+      ],
+      "notes": [
+        "- Every Series has exactly one value per label, in the same order; use null where a label has no figure.",
+        "- At most two Series per chart."
+      ]
+    },
+    {
+      "name": "Parts of a total",
+      "components": [
+        "Breakdown",
+        "Segment"
+      ]
+    },
+    {
+      "name": "Exact figures",
+      "components": [
+        "Table"
+      ]
+    }
+  ],
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Card": {
+        "$ref": "#/$defs/Card"
+      },
+      "StatRow": {
+        "$ref": "#/$defs/StatRow"
+      },
+      "Stat": {
+        "$ref": "#/$defs/Stat"
+      },
+      "BarChart": {
+        "$ref": "#/$defs/BarChart"
+      },
+      "LineChart": {
+        "$ref": "#/$defs/LineChart"
+      },
+      "Series": {
+        "$ref": "#/$defs/Series"
+      },
+      "Breakdown": {
+        "$ref": "#/$defs/Breakdown"
+      },
+      "Segment": {
+        "$ref": "#/$defs/Segment"
+      },
+      "Table": {
+        "$ref": "#/$defs/Table"
+      }
+    },
+    "required": [
+      "Card",
+      "StatRow",
+      "Stat",
+      "BarChart",
+      "LineChart",
+      "Series",
+      "Breakdown",
+      "Segment",
+      "Table"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Card": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/StatRow"
+                },
+                {
+                  "$ref": "#/$defs/BarChart"
+                },
+                {
+                  "$ref": "#/$defs/LineChart"
+                },
+                {
+                  "$ref": "#/$defs/Breakdown"
+                },
+                {
+                  "$ref": "#/$defs/Table"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "The container for one visual answer: one to three blocks stacked."
+      },
+      "StatRow": {
+        "type": "object",
+        "properties": {
+          "stats": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Stat"
+            }
+          }
+        },
+        "required": [
+          "stats"
+        ],
+        "additionalProperties": false,
+        "description": "Two to four headline figures as the dashboard's stat cards, two per row."
+      },
+      "Stat": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "A headline figure for StatRow."
+      },
+      "BarChart": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Series"
+            }
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "PKR",
+              "units",
+              "kWh",
+              "%",
+              "none"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "enum": [
+              "total",
+              "latest"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "labels",
+          "series"
+        ],
+        "additionalProperties": false,
+        "description": "The dashboard's bar chart card: lime bars per label, beside grey bars for a comparison series. Best for monthly units or amounts."
+      },
+      "Series": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "values"
+        ],
+        "additionalProperties": false,
+        "description": "One named series for BarChart or LineChart, one value per label. The first series is the highlighted lime one (e.g. \"This year\"); a second is the grey comparison (e.g. \"Last year\")."
+      },
+      "LineChart": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Series"
+            }
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "PKR",
+              "units",
+              "kWh",
+              "%",
+              "none"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "enum": [
+              "total",
+              "latest"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "labels",
+          "series"
+        ],
+        "additionalProperties": false,
+        "description": "The dashboard's area chart card: a lime area over time, with an optional dashed grey comparison line. Best for trends."
+      },
+      "Breakdown": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Segment"
+            }
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "PKR",
+              "units",
+              "kWh",
+              "%",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "How a total splits into parts (charges, taxes): the dashboard's segmented bar with a legend. Positive values only, largest first."
+      },
+      "Segment": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "One part of a Breakdown."
+      },
+      "Table": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "description": "The BoardUI table, for exact figures across a few rows (for example month, units, amount)."
+      }
+    }
+  }
+}

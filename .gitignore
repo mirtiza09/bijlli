@@ -1,0 +1,32 @@
+# Challenge handoff files (provided by organisers, not ours to redistribute)
+/AI App Challenge — Participant Guide.docx
+/train/
+/test/
+
+# Dependencies / build output
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Secrets (never commit keys)
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+secrets/
+.vercel/
+
+# Local caches and logs
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Locally saved bills (server storage in development)
+.data/

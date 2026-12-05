@@ -1,0 +1,9 @@
+# Netlify: the app lives in source/. Next.js is deployed with Netlify's
+# Next.js runtime (OpenNext), detected automatically.
+[build]
+  base = "source"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

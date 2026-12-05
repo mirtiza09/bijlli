@@ -31,5 +31,3 @@ Thumbs.db
 # Locally saved bills (server storage in development)
 .data/
 
-# Submission ZIP (built from this folder)
-/Bijlli-submission.zip

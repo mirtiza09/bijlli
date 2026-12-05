@@ -27,6 +27,18 @@ function cacheDir() {
   return process.env.CACHE_DIR || (serverless ? "/tmp/bill-cache" : path.join(process.cwd(), ".cache"));
 }
 
+/**
+ * How long one request may spend extracting a bill, or null for no limit.
+ * Netlify ends synchronous functions at about 30 s, so there the optional
+ * re-read only runs when it can finish in time (EXTRACT_TIME_BUDGET_MS overrides).
+ */
+export function timeBudgetMs(): number | null {
+  const set = Number(process.env.EXTRACT_TIME_BUDGET_MS);
+  if (set > 0) return set;
+  const netlify = process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTEXT || process.env.AWS_LAMBDA_FUNCTION_NAME;
+  return netlify ? 26_000 : null;
+}
+
 function cacheKey(image: Buffer, system: string, model: string) {
   return crypto.createHash("sha256").update(image).update(system).update(model).update(EXTRACT_EFFORT).digest("hex").slice(0, 32);
 }
@@ -178,13 +190,19 @@ export async function extractBill(
     if (hit) return { ...hit, bill_id: billId };
   }
 
+  const started = Date.now();
+  const budget = timeBudgetMs();
   const images = await prepareBillImages(image);
   try {
+    const firstStart = Date.now();
     let result = await callModel(system, images, "Extract this electricity bill.", billId, 1, model);
+    const firstMs = Date.now() - firstStart;
     let issues = validateExtraction(result);
     let attempts = 1;
+    // The re-read takes about as long as the first read; skip it when it would run past the host's time limit.
+    const timeForRetry = budget === null || Date.now() - started + firstMs < budget;
 
-    if (issues.length > 0) {
+    if (issues.length > 0 && timeForRetry) {
       const retry = await callModel(
         system,
         images,

@@ -1,4 +1,4 @@
-import { extractBill } from "@/lib/extract";
+import { extractBill, timeBudgetMs } from "@/lib/extract";
 import { computeFacts } from "@/lib/facts";
 import { readIdentity, toBillIdentity } from "@/lib/identity";
 import { errorResponse } from "@/lib/http";
@@ -31,10 +31,19 @@ export async function POST(req: Request) {
     // The app's upload also reads which connection the bill belongs to (in
     // parallel). The CSV pipeline calls extractBill alone, so its output
     // stays free of personal identifiers.
-    const [record, raw] = await Promise.all([extractBill(image, billId, { model }), readIdentity(image, billId, model)]);
+    // On hosts with a short time limit, stop waiting for the identity read just before it;
+    // without it the bill still saves, only with no grouping hint and no stored image.
+    const budget = timeBudgetMs();
+    const identity$ = readIdentity(image, billId, model);
+    const [record, raw] = await Promise.all([
+      extractBill(image, billId, { model }),
+      budget === null ? identity$ : Promise.race([identity$, wait(budget + 1_500, { accountNumber: null, redactions: null })]),
+    ]);
     const identity = toBillIdentity(record.extraction.level1.provider, raw);
     return Response.json({ record, facts: computeFacts(record.extraction), identity });
   } catch (e) {
     return errorResponse(e);
   }
 }
+
+const wait = <T,>(ms: number, value: T) => new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));

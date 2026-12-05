@@ -2,7 +2,7 @@
 
 Bijlli reads K-Electric, LESCO and IESCO electricity bills and extracts the Level 1 details. It answers the Level 2 questions with numbers computed in code, and builds an electricity dashboard from every bill you add.
 
-**Start with [source/README.md](source/README.md)** for setup, run commands, design decisions and AI usage.
+**Live app:** https://bijlli.netlify.app (Netlify; saved bills in Netlify Blobs). **Repo:** https://github.com/mirtiza09/bijlli. **Start with [source/README.md](source/README.md)** for setup, run commands, design decisions and AI usage.
 
 | Folder | Contents |
 |---|---|

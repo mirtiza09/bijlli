@@ -362,3 +362,38 @@ Done. Let's deploy this app to Netlify (ideal) and Vercel. Add persistent storag
 ## 59. 2026-12-05 18:37 UTC · 06-main-build-fork-b
 
 Create the Submission Packet. This includes Readme.md, and all other things required (the word doc is your best friend).
+
+## 60. 2026-12-05 18:52 UTC · 03-main-build
+
+Install GitHub CLI
+
+## 61. 2026-12-05 18:59 UTC · 03-main-build
+
+Vercel is not needed if this runs on Netlify.
+
+https://bijlli.netlify.app/
+
+through browser use confirm if the app is not working. It isn't for me. Openrouter API Key was set in Netlify.
+
+## 62. 2026-12-05 19:02 UTC · 03-main-build
+
+Works now after changing ISP. Added Openrouter API key in ENV in there. Can you again redeploy it to take effect as right now it says openrouter is not available.
+
+## 63. 2026-12-05 19:06 UTC · 03-main-build
+
+[image]
+
+
+
+
+504s returning from openrouter in prod.
+
+## 64. 2026-12-05 19:12 UTC · 03-main-build
+
+Yes, push it
+
+## 65. 2026-12-05 19:16 UTC · 03-main-build
+
+Perfect, I think we are done. 
+
+Remove the Zip file, the github repo itself is the submission. Do a final check if everything is perfect (demo video length is a known exception but deliberate). Ensure no secrets are leaked when we make the final commit to origin and no PII is being leaked and all submissions are A-grade and created.

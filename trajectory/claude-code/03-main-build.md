@@ -1,6 +1,6 @@
 # App Challenge project plan
 
-Claude Code session `1fa315b4` (03-main-build). 2026-12-04T16:20:27.521Z to 2026-12-05T18:44:11.938Z.
+Claude Code session `1fa315b4` (03-main-build). 2026-12-04T16:20:27.521Z to 2026-12-05T19:18:31.954Z.
 
 Tool results, images and reasoning are omitted; each tool call is listed on one line. Emails and long ID-like numbers are removed.
 
@@ -3031,3 +3031,388 @@ Every `/api/bills` request on Netlify times out after 30 seconds while waiting o
 - `Read: source\lib\storage.ts`
 - `Edit: source\lib\storage.ts`
 - `Edit: source\app\api\bills\route.ts`
+- `mcp:netlify-deploy-services-updater`
+- `Bash: Export working tree without ignored files`
+- `Bash: Deploy instrumented build to Netlify and hit bills`
+- `Bash: Get timestamps for the log window`
+- `mcp:netlify-observability-services-reader`
+
+## Claude
+
+The Netlify logs lag a little, so I'm sending another request and then reading the new `[blobs]` log lines.
+
+- `Bash: Call bills again and get log window timestamps`
+- `mcp:netlify-observability-services-reader`
+- `Edit: source\lib\storage.ts`
+- `Edit: source\app\api\bills\route.ts`
+- `mcp:netlify-deploy-services-updater`
+- `Bash: Deploy timing-instrumented build and call bills`
+- `Bash: Run a save/read/delete test against live Netlify`
+
+## Claude
+
+Save, read, image and delete all work on live Netlify, and the test bill is gone. Next I'm removing the debug logging but keeping the timeout that fixed the hang.
+
+- `Bash: Remove debug logs, keep the Blobs request timeout`
+- `Bash: Commit the Blobs fix and docs`
+- `mcp:netlify-deploy-services-updater`
+- `ListPlugins`
+- `Bash: List what the last commit contains`
+- `ListAgents`
+- `Bash: Scan new deliverables for secrets and identifiers`
+
+## Claude
+
+One transcript matches a secret pattern. Finding where, with the value masked:
+
+- `Bash: Show masked secret matches in the transcript`
+- `Bash: Check whether the match is a placeholder`
+- `Bash: Look for holder names in transcripts, masked`
+
+## Context summary (conversation compacted)
+
+_Summary written by Claude Code when the context window filled; omitted here._
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: List repo root and T2 folder tracking`
+- `Bash: Locate T2 PDFs and check tracked binaries`
+- `Bash: Extract T2 bill text to scratchpad for audit`
+- `Bash: Scan tracked files for T2 bill identifiers, masked`
+- `Bash: Check context of the one rare shared word`
+- `ToolSearch: github repository create`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Check for GitHub CLI and git credentials`
+- `ToolSearch: select:ListPlugins`
+- `ListPlugins`
+- `Bash: Check live Netlify health and bills endpoints`
+- `mcp__ccd_turn__update_plan`
+
+## Claude
+
+Netlify is live, but I can't publish to GitHub yet: the GitHub plugin isn't enabled on your account and the GitHub CLI isn't installed on this PC.
+
+**Netlify: https://bijlli.netlify.app**
+- The latest commit is deployed, with server storage on Netlify Blobs.
+- `/api/health` and `/api/bills` both respond in about 1 second.
+- A test bill earlier saved, read back and deleted correctly.
+- Model calls won't work until you add your key. In Netlify, open Site configuration → Environment variables and add `OPENROUTER_API_KEY` for the Functions and Builds scopes. `CONNECTION_ID_SECRET` is optional. Then redeploy (Deploys → Trigger deploy) and tell me when it's done.
+
+**Before the repo goes public**
+- My last commit (`be4f8c0`) also picked up the other session's work by mistake: `SUBMISSION.md`, the `output/` CSVs and JSON, the `trajectory/` transcripts, and its edits to `extract.ts`, `answer.ts` and `selftest.mts`. Nothing has been pushed, so it's still local only.
+- I checked every tracked file against the text of your six T2 KE bills. None of the account, consumer or meter numbers appear, and no names or addresses from them either. The only key-like string is the placeholder `OPENROUTER_API_KEY=...`.
+- The T2 PDFs and the participant guide aren't tracked, so they won't be published.
+
+**What's left to do**
+1. Push to a public GitHub repo. Your Git Credential Manager will handle the sign-in when I push.
+2. Create the Vercel project from that repo with root directory `source`, and connect a private Blob store.
+3. You add `OPENROUTER_API_KEY` on Vercel.
+4. I check both sites and add the live links to the README.
+
+To create the repo, the simplest option is for you to make an empty public repo called `bijlli` on github.com and paste the URL here. Don't add a README or license, so it starts empty. The alternatives are enabling the GitHub plugin, or letting me install the GitHub CLI with `winget install GitHub.cli` (you'd then run `gh auth login` yourself).
+
+Which do you want: create the empty repo yourself, enable the plugin, or have me install the GitHub CLI?
+
+- `ToolSearch: select:SendMessage`
+- `Bash: Show working tree status`
+- `SendMessage`
+
+## Claude
+
+The other session ([App Challenge project plan (fork)](#local_7784beb0-be22-48f7-afa5-1b[number removed]b)) asked to split the work, and I agreed.
+- **The other session's part:** `output/`, `trajectory/`, `demo/`, `SUBMISSION.md`, the ZIP, `.env.example`, and most sections of `source/README.md`.
+- **My part:** GitHub, Netlify, Vercel, the platform config files, and the README's "Live app" line and Deploy section.
+
+I sent it the Netlify URL (https://bijlli.netlify.app). I also warned it that my last commit had picked up its files, and asked it to commit only its own paths from now on.
+
+The GitHub repo is still the blocker. Your options are to create an empty public `bijlli` repo on github.com and paste the URL here, enable the GitHub plugin, or let me install the GitHub CLI.
+
+Which one do you want?
+
+## User
+
+Install GitHub CLI
+
+- `PowerShell: Install GitHub CLI via winget`
+- `PowerShell: Check gh version and login status`
+
+## Claude
+
+I've installed the GitHub CLI (version 2.106.1). It isn't signed in yet. Signing in uses your GitHub account, so you'll need to do it yourself. Run this in a terminal (the full path works even before the terminal picks up the new install):
+
+```powershell
+& "C:\Program Files\GitHub CLI\gh.exe" auth login --hostname github.com --git-protocol https --web
+```
+
+Pick "Login with a web browser", enter the one-time code it shows on github.com, and approve. Tell me when you're done. I'll then create the public `bijlli` repo, push `main`, and set up the Vercel deploy from it.
+
+The other session ([App Challenge project plan (fork)](#local_7784beb0-be22-48f7-afa5-1b[number removed]b)) has finished the submission ZIP and is waiting on you. It reports that the demo video runs 3:40, over the guide's 3:00 limit.
+
+- `Bash: Show history, changes and gh login state`
+- `Bash: Review the fork's uncommitted fixes`
+- `Bash: Find which commits and files hold the readings`
+- `Bash: Check ignore rules and where the strings live per commit`
+
+## Claude
+
+I'm rewriting the 3 local, never-pushed commits so the real meter readings (and the example surname) are gone from history too. The old history is kept on a local-only backup branch.
+
+- `Bash: Rewrite local history to remove real readings`
+- `Bash: Verify rewrite diff, scan secrets, check repo name free`
+- `Bash: Create public GitHub repo and push main`
+- `Bash: Retry creating the public GitHub repo`
+- `Bash: Push main to the new GitHub repo`
+
+## Claude
+
+Pushed to https://github.com/mirtiza09/bijlli. Next I'm setting up Vercel from the repo.
+
+- `ToolSearch: select:mcp__bc042ade-bc0a-4226-af25-2fc8fec61410__create_git_project,mcp__bc042ade-bc0a-4226-af25-2fc8fec61410__create_storage_stores_blob,mcp__bc042ade-bc0a-42`
+- `mcp__ccd_turn__update_plan`
+- `SendMessage`
+- `mcp:create_git_project`
+
+## Claude
+
+The Vercel GitHub app isn't installed on your GitHub account, so Vercel can't link the repo yet.
+
+**Done so far**
+- **GitHub:** the repo is public at https://github.com/mirtiza09/bijlli, with `main` pushed.
+- **Privacy fix:** before pushing, I rewrote the 3 local commits so the real meter readings from your KE bill are gone from history too. The other session had caught them in a test file. The same rewrite swapped an example name that shared your surname.
+  - A check of the rewritten history finds neither the readings nor the name in any commit.
+  - The old history is on a local-only branch, `backup/pre-privacy-rewrite`. I won't push it, and you can delete it once you're happy.
+- **Netlify:** https://bijlli.netlify.app is serving the latest code with Netlify Blobs storage. It still needs `OPENROUTER_API_KEY` set, then a redeploy, before model calls work.
+
+**Your step: give Vercel access to the repo**
+1. Open https://github.com/apps/vercel/installations/new
+2. Choose your account, pick **Only select repositories**, select `bijlli`, and confirm.
+
+After that I'll:
+- create the Vercel project with root directory `source`;
+- connect a private Blob store;
+- set the model environment variables;
+- deploy to production.
+
+Then you'll add `OPENROUTER_API_KEY` on Vercel, and I'll check both sites and put the live links in the README.
+
+The other session's README, SUBMISSION and transcript edits are still uncommitted locally. They'll go up once it commits them.
+
+Tell me when the Vercel app is installed.
+
+## User
+
+Vercel is not needed if this runs on Netlify.
+
+https://bijlli.netlify.app/
+
+through browser use confirm if the app is not working. It isn't for me. Openrouter API Key was set in Netlify.
+
+- `mcp__ccd_turn__update_plan`
+- `mcp__Claude_Browser__navigate: https://bijlli.netlify.app/`
+- `mcp__Claude_Browser__preview_start: https://bijlli.netlify.app/`
+- `Bash: Check live site, health and bills endpoints`
+- `Bash: Test connectivity to the site and others`
+- `Bash: Compare reachability of other netlify.app sites`
+- `Agent: Fetch live Bijlli health endpoints`
+- `ToolSearch: select:mcp__f711eb41-6cac-41b3-8b8d-cb3b[number removed]d__netlify-project-services-reader,mcp__f711eb41-6cac-41b3-8b8d-cb3b[number removed]d__netlify-deploy-se`
+- `Bash: Get timestamps for the last 6 hours`
+- `mcp:netlify-project-services-reader`
+- `mcp:netlify-observability-services-reader`
+- `mcp:netlify-observability-services-reader`
+- `mcp:netlify-observability-services-reader`
+- `Bash: Check Cloudflare WARP status`
+
+## Claude
+
+The app on Netlify is up. Your internet provider is blocking it: every `*.netlify.app` address is cut off on your connection.
+
+- **Other Netlify sites fail too.** From your PC, Bijlli, other people's `*.netlify.app` sites and the per-deploy preview addresses all fail the same way: the connection is reset before anything loads.
+- **The rest of the web is fine.** `netlify.com`, `app.netlify.com` and GitHub all load normally.
+- **Netlify's logs look healthy.** The newest deploy (the one with your `OPENROUTER_API_KEY`) answered `/`, `/api/health` and `/api/bills` with `200 OK` in under a second. None of the requests that failed for you in the last hour appear in Netlify's logs, so they were stopped on your network before reaching Netlify.
+
+People on other networks should be able to open the app. Anyone on a network that blocks `netlify.app`, including possibly other users in Pakistan, can't reach it this way. A custom domain on the same Netlify site would avoid the block; a Vercel copy probably would too, unless your provider blocks Vercel's addresses as well.
+
+The Cloudflare WARP app on your PC is currently disconnected and could get around the block. If I connect it, I can open the app in the browser, upload a bill and confirm it saves and shows up on the dashboard after a reload, then disconnect WARP. That changes your PC's network routing until I turn it off, so I need your OK first.
+
+Shall I connect Cloudflare WARP to test the live app end to end?
+
+## User
+
+Works now after changing ISP. Added Openrouter API key in ENV in there. Can you again redeploy it to take effect as right now it says openrouter is not available.
+
+- `ToolSearch: select:mcp__f711eb41-6cac-41b3-8b8d-cb3b[number removed]d__netlify-deploy-services-updater,mcp__f711eb41-6cac-41b3-8b8d-cb3b[number removed]d__netlify-project-s`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Check live health configured flag`
+- `mcp:netlify-project-services-updater`
+- `mcp:netlify-deploy-services-updater`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Export clean committed source for deploy`
+- `Bash: Upload and build a fresh Netlify deploy`
+- `Bash: Verify health now shows configured`
+- `mcp__ccd_turn__update_plan`
+- `SendMessage`
+
+## Claude
+
+I've redeployed, and the site now picks up your OpenRouter key. https://bijlli.netlify.app/api/health reports `"configured": true`, so the app will no longer say OpenRouter isn't available.
+
+- **Cause:** you saved the key after the previous build, and Netlify only applies new environment variables to builds made afterwards.
+- **Storage:** `/api/bills` still reports Netlify storage, with no bills saved yet. Bills you process now will show on the dashboard on every load.
+- **Not yet tested:** I haven't processed a real bill on the live site, because each one is a paid model call. Uploading one yourself is the quickest check. It should reappear after a page refresh.
+
+I told the other session ([App Challenge project plan (fork)](#local_7784beb0-be22-48f7-afa5-1b[number removed]b)) to leave Vercel out of the submission packet and gave it the live URL.
+
+Netlify isn't connected to the GitHub repo, so pushes don't redeploy it. Changing an environment variable later means asking me for a redeploy, or using Deploys → Trigger deploy in Netlify.
+
+## Claude
+
+The other session ([App Challenge project plan (fork)](#local_7784beb0-be22-48f7-afa5-1b[number removed]b)) has finished the README and submission updates on disk. It filled the README's "Live app" row with https://bijlli.netlify.app and removed every mention of Vercel. None of it is committed yet.
+
+That covers six files: `README.md`, `SUBMISSION.md`, `source/README.md` and three transcript files under `trajectory/`. That session is asking you whether to commit them, and I won't commit or push them unless you ask.
+
+## User
+
+[image]
+
+
+
+
+504s returning from openrouter in prod.
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Get timestamps for the last hour`
+- `mcp:netlify-observability-services-reader`
+- `Bash: Inspect tesseract usage and Next config`
+- `Bash: List tesseract runtime dependencies`
+- `Bash: Check dependency locations for tracing`
+- `Bash: See which tesseract files the build traced`
+
+## Claude
+
+Confirmed: the build copies only part of `tesseract.js` into the function. The worker's main script and its helpers are missing. Adding them to the files the build ships with the API routes.
+
+- `Edit: source\next.config.ts`
+- `mcp__ccd_turn__update_plan`
+- `mcp__Claude_Browser__preview_list`
+- `mcp__Claude_Browser__preview_stop`
+- `Bash: Rebuild and confirm tesseract files are traced`
+- `Bash: Measure model call latency from the log`
+- `Bash: Group model calls per bill and route config`
+- `ToolSearch: select:WebSearch`
+- `WebSearch: Netlify functions synchronous timeout limit seconds Next.js route handler 2026`
+- `Bash: Read extract route and extraction flow`
+- `Bash: Read the retry logic and identity reader`
+- `Bash: Read extract.ts imports and cache dir helper`
+- `Bash: Add time budget to the re-read, typecheck and selftest`
+- `Bash: Read the identity reader flow`
+- `Bash: Cap identity read time in the extract route`
+- `Bash: Rebuild, verify trace, commit the fix locally`
+
+## Claude
+
+Committed locally (not pushed). Deploying to Netlify.
+
+- `mcp:netlify-deploy-services-updater`
+- `mcp__ccd_turn__update_plan`
+- `Bash: Upload and build the fixed deploy`
+
+## Claude
+
+Deployed. I'm testing one sample bill from the challenge's `train` set against the live site (about 2–3 Sonnet calls).
+
+- `Bash: Run one sample bill through live extract`
+- `Bash: Locate sample bill images`
+- `Bash: Run IESCO_0002 through live extract`
+
+## Claude
+
+The 502/504 errors weren't coming from OpenRouter. Every upload was crashing in our own server code on Netlify, and that's now fixed. I sent one challenge sample bill (`IESCO_0002`, the first one that failed in your screenshot) to the live site, and it came back `200` in 27 seconds with the bill read and its personal details located for blacking out.
+
+**The crash.** The OCR library (`tesseract.js`, used to find names and addresses to black out) starts a helper thread from a file path. The build doesn't follow that path, so several of the helper's files were never copied to Netlify. Every upload crashed with `Cannot find module '..'` and hung until Netlify cut it off at about 30 seconds. That surfaced as 504 or 502, which looked like an OpenRouter failure. The fix in `source/next.config.ts` copies the whole package and the modules the helper needs. I checked a local build to confirm they're now included.
+
+**The time limit.** Netlify ended every hung request at about 30 seconds. Its docs say 60, but the logs show 30, and [forum reports](https://answers.netlify.com/t/streaming-function-hard-terminated-at-exactly-30s-instead-of-documented-60s/172286) describe the same thing. Some bills fail the consistency checks and get a second read. The two reads together can take 25–37 seconds, so those bills would still have timed out after the crash fix. On Netlify:
+- The second read now runs only if it can finish in time.
+- The step that finds personal details is capped just under the limit. If the cap is hit, the bill still saves, without the grouping hint and without a stored image. Nothing unredacted is kept.
+
+Running the app or `npm run generate` locally behaves as before, with no limit.
+
+**What's worse on Netlify:** bills that need the second read now keep the first read, with the mismatch shown as a warning. `IESCO_0002` was one of them: it reports a charges total and an arrears sum that don't match. For the submission CSVs, the command-line `npm run generate` (which the README already names as the reference) still does the full second read.
+
+You can clear the failed rows on Generate CSVs and run them again. The fix is committed locally as `dda6944` and deployed to Netlify, but it isn't on GitHub yet. The other session's README, SUBMISSION and transcript edits are still uncommitted, so I left them out.
+
+Shall I push `dda6944` to GitHub?
+
+## User
+
+Yes, push it
+
+- `Bash: Push the fix commit to GitHub`
+
+## Claude
+
+I pushed `dda6944` to https://github.com/mirtiza09/bijlli, so GitHub now has the same code as the live Netlify site.
+
+The other session's six edited files are still uncommitted on your machine and weren't included: `README.md`, `SUBMISSION.md`, `source/README.md` and three files under `trajectory/`.
+
+## User
+
+Perfect, I think we are done. 
+
+Remove the Zip file, the github repo itself is the submission. Do a final check if everything is perfect (demo video length is a known exception but deliberate). Ensure no secrets are leaked when we make the final commit to origin and no PII is being leaked and all submissions are A-grade and created.
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: Inspect the ZIP and where it is referenced`
+- `SendMessage`
+- `Bash: Delete the ZIP and extract the guide text`
+- `Bash: Read guide sections on rules, submission and assessment`
+
+## Claude
+
+Deadline is tonight (Sunday 06/12, 11:59 PM PKT) and the guide scores the last commit on `main`. Checking the CSVs against the templates first.
+
+- `mcp__ccd_turn__update_plan`
+- `Bash: List test templates and output files`
+- `Bash: Validate output CSVs against templates`
+
+## Claude
+
+Both CSVs pass the format checks: 10 and 120 rows, columns and row order unchanged, no empty cells, and valid one-line JSON. Next I'm spot-checking how good the answers are.
+
+- `Bash: Spot-check field coverage and answers`
+- `Bash: Check tax rules and empty tax bills`
+- `Bash: Compare with training expected taxes`
+
+## Claude
+
+No answer key ships with the training set, so I'm checking one empty-`taxes` result against the bill image itself.
+
+- `Read: test\bills\IESCO_0002.jpg`
+- `Bash: Compare env vars read vs documented`
+- `Bash: Read the rest of .env.example`
+- `Read: source\.env.example`
+- `Edit: source\.env.example`
+- `Bash: Outline source README and find stale statements`
+- `Read: source\README.md`
+- `Read: source\README.md`
+- `Read: source\README.md`
+
+## Claude
+
+Updating the README where it now gives wrong figures: Netlify's limit is about 30 seconds in practice, not 60. I'm also adding the new variable and noting that the live deploy is Netlify only.
+
+- `Bash: Fix stale timing and hosting statements in README`
+
+## Claude
+
+Now updating `SUBMISSION.md` so it no longer mentions the ZIP.
+
+- `Read: SUBMISSION.md`
+- `Bash: Drop ZIP references from SUBMISSION.md`
+- `Bash: Drop ZIP references from SUBMISSION.md`
+
+## Claude
+
+Now checking whether the trajectory includes today's prompts. The guide requires the coding-agent prompts.
+
+- `Bash: Check trajectory coverage and exporter`
+- `Bash: Read how the exporter writes tool-call notes`
+- `Bash: Re-export trajectory to scratch for review`

@@ -10,10 +10,10 @@ This maps each item of the participant guide's final checklist (section 9.1) and
 | `level1.csv` has 10 rows and `level2.csv` has 120 rows, in the original order | Done | Checked against the templates: same columns, same row order, `bill_id`, `question_id` and `question` unchanged. |
 | The app starts from the README commands and covers the required flow | Done | [source/README.md → Run the app](source/README.md#run-the-app) has the commands and a table mapping each required step (section 7.1) to the screen that does it. |
 | The README has setup commands, run commands and the AI usage section | Done | [source/README.md](source/README.md): Requirements (Node.js 22+, exact dependency versions), Setup, Run the app, Generate the CSVs, Key design decisions, Known limitations, AI usage. |
-| `.env.example` is included; no real API keys, secrets or `.env` files are | Done | [source/.env.example](source/.env.example) lists every variable the code reads, with placeholders for keys. `.env` is git-ignored and left out of the ZIP. |
+| `.env.example` is included; no real API keys, secrets or `.env` files are | Done | [source/.env.example](source/.env.example) lists every variable the code reads, with placeholders for keys. `.env` is git-ignored and not in the repository. |
 | LLM interaction history (trajectory), AI API prompts, and coding-agent prompts | Done | [trajectory/](trajectory/README.md): `api-calls.jsonl` (every model call behind the outputs), the system prompts in `source/prompts/`, `coding-agent-prompts.md`, and each Claude Code session in `claude-code/`. |
-| The GitHub repo is accessible, or the ZIP has been opened and its folders checked | See below | The ZIP built from this folder was opened and its folders checked. |
-| If included, the demo plays correctly and is 3 minutes or shorter | See below | [`demo/`](demo/) |
+| The GitHub repo is accessible, or the ZIP has been opened and its folders checked | Done | The submission is the public repo https://github.com/mirtiza09/bijlli (default branch `main`). There is no ZIP. |
+| If included, the demo plays correctly and is 3 minutes or shorter | Plays correctly; 3:40 long | [`demo/`](demo/). It runs 40 seconds over the limit, by the author's choice, to show the full flow including CSV generation. |
 | Submitted before Sunday 11:59 PM PKT | For the author | Portal: app-challenge.10pearls.com/submit |
 
 ## Folder structure (guide section 8.1)
@@ -34,7 +34,7 @@ your-submission/
 └── SUBMISSION.md           this file
 ```
 
-The ZIP leaves out `node_modules/`, build output (`.next/`), caches (`.cache/`, `.data/`), `.env`, and the challenge's own data (`train/`, `test/`, the participant guide).
+The repository leaves out (git-ignores) `node_modules/`, build output (`.next/`), caches (`.cache/`, `.data/`), `.env`, and the challenge's own data (`train/`, `test/`, the participant guide). To re-run the generator, put the challenge's `test/` folder next to `source/`.
 
 ## How the outputs were produced
 
@@ -51,6 +51,8 @@ npm run generate -- --bills ../test/bills --templates ../test/csv --out ../outpu
 
 ## Before submitting
 
-- [ ] Live app URL added to `source/README.md` (from the deployment session)
-- [ ] GitHub repo public, or ZIP uploaded
-- [ ] Demo video is 3:00 or shorter
+- [x] Live app deployed: https://bijlli.netlify.app (Netlify, built from `dda6944`; later commits change only docs). The OpenRouter key is set, and saved bills use Netlify Blobs.
+- [x] Live app URL in `source/README.md`
+- [x] GitHub repo public: https://github.com/mirtiza09/bijlli
+- [ ] Submit the repo link on the portal
+- [x] Demo video included (3:40, over the 3:00 guideline by choice)

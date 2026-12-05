@@ -7,3 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Projects created through the API don't get the Next.js runtime added
+# automatically, so declare it (Netlify installs and updates it itself).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
